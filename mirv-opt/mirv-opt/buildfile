@@ -1,5 +1,5 @@
 libs =
 
-exe{mirv-opt}: {hxx ixx txx cxx}{**} $libs testscript
+exe{mirv-opt}: {hxx ixx txx cxx}{**} $libs
 
 cxx.poptions =+ "-I$out_root" "-I$src_root"
