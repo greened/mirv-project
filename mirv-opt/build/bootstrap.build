@@ -1,4 +1,4 @@
-project = mirv-project
+project = mirv-opt
 
 using version
 using config

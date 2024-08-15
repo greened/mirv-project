@@ -1,3 +1,0 @@
-import libs = libmirv-support%lib{mirv-support}
-
-exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}

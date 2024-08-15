@@ -1,5 +1,5 @@
-mirv-project
+mirv-opt
 
 # Testscript output directory (can be symlink).
 #
-test-mirv-project
+test-mirv-opt
