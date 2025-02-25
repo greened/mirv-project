@@ -1,7 +1,7 @@
 intf_libs = # Interface dependencies.
 impl_libs = # Implementation dependencies.
 
-lib{mirv-support}: {hxx ixx txx cxx}{** -version} hxx{version} $impl_libs $intf_libs
+lib{mirv-support}: {cpp mpp}{** -version} hxx{version} $impl_libs $intf_libs
 
 hxx{version}: in{version} $src_root/manifest
 
