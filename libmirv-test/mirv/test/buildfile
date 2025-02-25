@@ -1,0 +1,42 @@
+intf_libs = # Interface dependencies.
+impl_libs = # Implementation dependencies.
+
+lib{mirv-test}: {cpp mpp}{** -version} hxx{version} $impl_libs $intf_libs
+
+hxx{version}: in{version} $src_root/manifest
+
+# Build options.
+#
+cxx.poptions =+ "-I$out_root" "-I$src_root"
+
+obja{*}: cxx.poptions += -DMIRV_TEST_STATIC_BUILD
+objs{*}: cxx.poptions += -DMIRV_TEST_SHARED_BUILD
+
+# Export options.
+#
+lib{mirv-test}:
+{
+  cxx.export.poptions = "-I$out_root" "-I$src_root"
+  cxx.export.libs = $intf_libs
+}
+
+liba{mirv-test}: cxx.export.poptions += -DMIRV_TEST_STATIC
+libs{mirv-test}: cxx.export.poptions += -DMIRV_TEST_SHARED
+
+# For pre-releases use the complete version to make sure they cannot
+# be used in place of another pre-release or the final version. See
+# the version module for details on the version.* variable values.
+#
+if $version.pre_release
+  lib{mirv-test}: bin.lib.version = "-$version.project_id"
+else
+  lib{mirv-test}: bin.lib.version = "-$version.major.$version.minor"
+
+# Install into the mirv/test/ subdirectory of, say, /usr/include/
+# recreating subdirectories.
+#
+{hxx ixx txx}{*}:
+{
+  install         = include/mirv/test/
+  install.subdirs = true
+}

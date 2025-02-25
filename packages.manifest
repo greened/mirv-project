@@ -3,3 +3,6 @@ location: libmirv-support/
 
 :
 location: mirv-opt/
+
+:
+location: libmirv-test/
