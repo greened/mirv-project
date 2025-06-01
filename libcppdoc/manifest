@@ -1,0 +1,42 @@
+##----------------------------------------------------------------------------##
+##                                                                            ##
+## MIRV Compiler                                                              ##
+##                                                                            ##
+##----------------------------------------------------------------------------##
+##
+## Copyright 2025 David A. Greene
+##
+##----------------------------------------------------------------------------##
+##
+## This file is part of the MIRV compiler.
+##
+## The MIRV compiler is free software: you can redistribute it and/or modify it
+## under the terms of the GNU Affero General Public License as published by the
+## Free Software Foundation, either version 3 of the License, or (at your
+## option) any later version.
+##
+## The MIRV compiler is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+## FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+## details.
+##
+## You should have received a copy of the GNU Affero General Public License
+## along with the MIRV compiler. If not, see <https://www.gnu.org/licenses/>.
+##
+##----------------------------------------------------------------------------##
+
+: 1
+name: libcppdoc
+version: 0.1.0-a.0.z
+language: c++
+project: mirv-project
+summary: libcppdoc C++ library
+license: AGPL-3.0-or-later ; GNU Affero General Public License v3.0 or later.
+description-file: README.md
+url: https://github.com/greened/mirv-project
+email: dag@obbligato.org
+build-error-email: dag@obbligato.org
+depends: * build2 >= 0.16.0
+depends: * bpkg >= 0.16.0
+depends: libcpptest
+tests: libcppdoc-tests == $

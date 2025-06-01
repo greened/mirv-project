@@ -1,0 +1,6 @@
+$out_root/
+{
+  include libcppdoc/
+}
+
+export $out_root/libcppdoc/$import.target

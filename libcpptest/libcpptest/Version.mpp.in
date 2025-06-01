@@ -1,0 +1,94 @@
+//--------------------------------------------------------------------*-C++-*-//
+//                                                                            //
+// MIRV Compiler                                                              //
+//                                                                            //
+//----------------------------------------------------------------------------//
+//
+// Copyright 2025 David A. Greene
+//
+//----------------------------------------------------------------------------//
+//
+// This file is part of the MIRV compiler.
+//
+// The MIRV compiler is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License as published by the
+// Free Software Foundation, either version 3 of the License, or (at your
+// option) any later version.
+//
+// The MIRV compiler is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+// details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with the MIRV compiler. If not, see <https://www.gnu.org/licenses/>.
+//
+//----------------------------------------------------------------------------//
+
+// The numeric version format is AAAAABBBBBCCCCCDDDE where:
+//
+// AAAAA - major version number
+// BBBBB - minor version number
+// CCCCC - bugfix version number
+// DDD   - alpha / beta (DDD + 500) version number
+// E     - final (0) / snapshot (1)
+//
+// When DDDE is not 0, 1 is subtracted from AAAAABBBBBCCCCC. For example:
+//
+// Version      AAAAABBBBBCCCCCDDDE
+//
+// 0.1.0        0000000001000000000
+// 0.1.2        0000000001000020000
+// 1.2.3        0000100002000030000
+// 2.2.0-a.1    0000200001999990010
+// 3.0.0-b.2    0000299999999995020
+// 2.2.0-a.1.z  0000200001999990011
+//
+
+module mirv:Test;
+
+import std;
+
+namespace mirv {
+  namespace test {
+    consteval auto getVersion() {
+      return $libcpptest.version.project_number$ULL;
+    }
+
+    consteval auto getVersionStr() {
+      return std::string_view{"$libcpptest.version.project$"};
+    }
+
+    constexpr auto getVersionID() {
+      return std::string_view{"$libcpptest.version.project_id$"};
+    }
+
+    constexpr auto getFullVersion() {
+      return std::string_view{"$libcpptest.version$"};
+    }
+
+    constexpr auto getMajorVersion() {
+      return $libcpptest.version.major$;
+    }
+
+    constexpr auto getMinorVersion() {
+      return $libcpptest.version.minor$;
+    }
+
+    constexpr auto getPatchVersion() {
+      return $libcpptest.version.patch$;
+    }
+
+    constexpr auto getPreRelease() {
+      return $libcpptest.version.pre_release$;
+    }
+
+    constexpr auto getSnapshot() {
+      return $libcpptest.version.snapshot_sn$ULL;
+    }
+
+    constexpr auto getSnapshotID() {
+      return std::string_view{"$libcpptest.version.snapshot_id$"};
+    }
+  }
+}

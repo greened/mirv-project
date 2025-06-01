@@ -1,6 +1,0 @@
-$out_root/
-{
-  include libmirv-test/
-}
-
-export $out_root/libmirv-test/$import.target

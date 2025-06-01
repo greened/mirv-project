@@ -1,0 +1,6 @@
+$out_root/
+{
+  include libcpptest/
+}
+
+export $out_root/libcpptest/$import.target

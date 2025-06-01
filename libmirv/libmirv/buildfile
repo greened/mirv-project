@@ -1,0 +1,49 @@
+##----------------------------------------------------------------------------##
+##                                                                            ##
+## MIRV Compiler                                                              ##
+##                                                                            ##
+##----------------------------------------------------------------------------##
+##
+## Copyright 2025 David A. Greene
+##
+##----------------------------------------------------------------------------##
+##
+## This file is part of the MIRV compiler.
+##
+## The MIRV compiler is free software: you can redistribute it and/or modify it
+## under the terms of the GNU Affero General Public License as published by the
+## Free Software Foundation, either version 3 of the License, or (at your
+## option) any later version.
+##
+## The MIRV compiler is distributed in the hope that it will be useful, but
+## WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+## FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+## details.
+##
+## You should have received a copy of the GNU Affero General Public License
+## along with the MIRV compiler. If not, see <https://www.gnu.org/licenses/>.
+##
+##----------------------------------------------------------------------------##
+
+intf_libs = # Interface dependencies.
+impl_libs = # Implementation dependencies.
+
+lib{mirv}: mxx{**} */ $impl_libs $intf_libs
+
+mxx{Version}: in{Version} $src_root/manifest
+
+# Export options.
+#
+lib{mirv}:
+{
+  cxx.export.libs = $intf_libs
+}
+
+# For pre-releases use the complete version to make sure they cannot
+# be used in place of another pre-release or the final version. See
+# the version module for details on the version.* variable values.
+#
+if $version.pre_release
+  lib{mirv}: bin.lib.version = "-$version.project_id"
+else
+  lib{mirv}: bin.lib.version = "-$version.major.$version.minor"

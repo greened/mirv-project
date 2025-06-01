@@ -1,0 +1,50 @@
+//--------------------------------------------------------------------*-C++-*-//
+//                                                                            //
+// MIRV Compiler                                                              //
+//                                                                            //
+//----------------------------------------------------------------------------//
+//
+// Copyright 2025 David A. Greene
+//
+//----------------------------------------------------------------------------//
+//
+// This file is part of the MIRV compiler.
+//
+// The MIRV compiler is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License as published by the
+// Free Software Foundation, either version 3 of the License, or (at your
+// option) any later version.
+//
+// The MIRV compiler is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+// details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with the MIRV compiler. If not, see <https://www.gnu.org/licenses/>.
+//
+//----------------------------------------------------------------------------//
+
+export module mirv;
+
+export {
+  namespace mirv {
+    consteval auto getVersion() -> std::int64_t;
+    consteval auto getVersionStr() -> std::string_view;
+    constexpr auto getVersionID() -> std::string_view;
+
+    constexpr auto getFullVersion() -> std::string_view;
+
+    constexpr auto getMajorVersion() -> std::int64_t;
+    constexpr auto getMinorVersion() -> std::int64_t;
+    constexpr auto getPatchVersion() -> std::int64_t;
+
+    constexpr auto getPreRelease() -> std::int64_t;
+
+    constexpr auto getSnapshot() -> std::int64_t;
+    constexpr auto getSnapshotID() -> std::string_view;
+
+    import module mirv:Support;
+    import module mirv:Units;
+  }
+}
